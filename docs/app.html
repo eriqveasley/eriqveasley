@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eriq Hot Lunch + AI Funnel App | Eriq Veasley</title>
+<meta name="description" content="Free Eriq Hot Lunch + AI Funnel App: meal budget calculator, weekly meal planner, content hook generator, and KPI tracker. Works offline after first visit.">
+<meta name="theme-color" content="#071426">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="hot-meal-kit.jpg">
+<link rel="apple-touch-icon" href="hot-meal-kit.jpg">
+<link rel="canonical" href="https://eriqveasley.github.io/eriqveasley/app.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eriq Hot Lunch + AI Funnel App">
+<meta property="og:description" content="Meal budget calculator, weekly planner, hook generator, and KPI tracker by Eriq Veasley.">
+<meta property="og:url" content="https://eriqveasley.github.io/eriqveasley/app.html">
+<meta property="og:image" content="https://eriqveasley.github.io/eriqveasley/hot-meal-kit.jpg">
+<style>
+:root{--navy:#071426;--navy2:#0d2138;--gold:#f2b63c;--gold2:#ffd97a;--ink:#f8fafc;--muted:#c3d0df;--line:#27445f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(800px 420px at 90% -10%,#7a5510 0,transparent 55%),linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.55}
+a{color:var(--gold2)}button,input,select,textarea{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 48px}header{padding:28px 0 8px}.brand{display:flex;gap:12px;align-items:center;font-weight:800}.sun{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#111 0 34%,var(--gold) 36% 62%,transparent 64%);box-shadow:0 0 0 2px var(--gold),0 0 26px #f2b63c66;flex:none}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.05;margin:.4em 0}h2{margin:0 0 8px;font-size:1.45rem}.lead,.muted{color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0;position:sticky;top:0;background:#071426f2;backdrop-filter:blur(8px);z-index:5}.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--navy2);color:var(--ink);border-radius:999px;padding:11px 16px;font-weight:750;cursor:pointer}.tabs button[aria-selected="true"]{background:var(--gold);color:#161006;border-color:var(--gold)}
+.panel{display:none;background:linear-gradient(180deg,#10283f,var(--navy2));border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:10px}.panel.active{display:block}
+label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#08182b;color:var(--ink)}textarea{min-height:74px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.btn{display:inline-block;border:0;cursor:pointer;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#161006;font-weight:900;text-decoration:none;padding:14px 20px;border-radius:999px;margin:18px 10px 0 0}.btn.secondary{background:transparent;color:var(--gold2);border:2px solid var(--gold)}
+.result{background:#08182b;border:1px solid var(--gold);border-radius:16px;padding:18px;margin-top:20px}.result strong{color:var(--gold2);font-size:1.35rem}.hooks li{margin:12px 0;color:var(--muted)}.hooks strong{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.links a{border:1px solid var(--line);background:var(--navy2);padding:12px 16px;border-radius:999px;text-decoration:none;font-weight:750;color:var(--ink)}
+.day{border-top:1px solid var(--line);padding-top:6px}.saved{color:var(--gold2);font-size:.92rem;min-height:1.4em}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><span class="sun" aria-hidden="true"></span><span>Eriq Veasley<br><small class="muted">Phoenix Founder</small></span></div>
+<h1>Eriq Hot Lunch + AI Funnel App</h1>
+<p class="lead">A free pocket toolkit: plan the week, price your meals, draft original content hooks, and track the numbers that matter. Your planner and KPI data stay on this device.</p>
+<button class="btn" id="installBtn" type="button" hidden>Install app</button>
+<p class="muted" id="installNote">Tip: after your first visit, this app can work offline. Use your browser menu to add it to your home screen.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="App tools">
+<button role="tab" aria-selected="true" data-panel="budget" type="button">Meal Budget</button>
+<button role="tab" aria-selected="false" data-panel="planner" type="button">Weekly Planner</button>
+<button role="tab" aria-selected="false" data-panel="hooks" type="button">Hook Generator</button>
+<button role="tab" aria-selected="false" data-panel="kpi" type="button">KPI Tracker</button>
+<button role="tab" aria-selected="false" data-panel="links" type="button">Links</button>
+</nav>
+<main>
+<section class="panel active" id="panel-budget" aria-labelledby="budget-h">
+<h2 id="budget-h">Meal budget calculator</h2>
+<p class="muted">Compare eating out with packing your own hot lunch. Enter your own numbers — nothing is sent anywhere.</p>
+<div class="grid">
+<div><label for="eatOut">Eating out cost per meal ($)</label><input id="eatOut" type="number" min="0" step="0.01" value="14"></div>
+<div><label for="packCost">Packed meal cost per meal ($)</label><input id="packCost" type="number" min="0" step="0.01" value="5"></div>
+<div><label for="mealsWeek">Work meals per week</label><input id="mealsWeek" type="number" min="0" step="1" value="5"></div>
+<div><label for="weeks">Weeks</label><input id="weeks" type="number" min="1" step="1" value="4"></div>
+</div>
+<div class="result" aria-live="polite" id="budgetResult"></div>
+</section>
+<section class="panel" id="panel-planner" aria-labelledby="planner-h">
+<h2 id="planner-h">Weekly meal planner</h2>
+<p class="muted">Write one hot lunch idea per day. It saves automatically on this device (localStorage).</p>
+<div id="plannerFields"></div>
+<p class="saved" id="plannerSaved" aria-live="polite"></p>
+<button class="btn secondary" id="clearPlanner" type="button">Clear week</button>
+</section>
+<section class="panel" id="panel-hooks" aria-labelledby="hooks-h">
+<h2 id="hooks-h">Content hook generator</h2>
+<p class="muted">Original starter hooks for short videos and posts. Pick a topic and angle, then make each line your own.</p>
+<div class="grid">
+<div><label for="hookTopic">Topic</label><input id="hookTopic" type="text" value="my hot lunch on a short break" maxlength="80"></div>
+<div><label for="hookAngle">Angle</label><select id="hookAngle"><option value="break">Short break</option><option value="budget">Meal budget</option><option value="founder">Founder build</option><option value="prep">Meal prep</option></select></div>
+</div>
+<button class="btn" id="makeHooks" type="button">Generate hooks</button>
+<button class="btn secondary" id="copyHooks" type="button">Copy hooks</button>
+<ol class="hooks" id="hookList" aria-live="polite"></ol>
+<p class="saved" id="copyNote" aria-live="polite"></p>
+</section>
+<section class="panel" id="panel-kpi" aria-labelledby="kpi-h">
+<h2 id="kpi-h">KPI tracker</h2>
+<p class="muted">Track your own funnel numbers for the week. Saved on this device (localStorage); rates update as you type.</p>
+<div class="grid">
+<div><label for="kpiViews">Content views</label><input id="kpiViews" type="number" min="0" step="1" value="0"></div>
+<div><label for="kpiClicks">Store / link clicks</label><input id="kpiClicks" type="number" min="0" step="1" value="0"></div>
+<div><label for="kpiSubs">New subscribers / followers</label><input id="kpiSubs" type="number" min="0" step="1" value="0"></div>
+<div><label for="kpiOrders">Orders</label><input id="kpiOrders" type="number" min="0" step="1" value="0"></div>
+</div>
+<div class="result" aria-live="polite" id="kpiResult"></div>
+<p class="saved" id="kpiSaved" aria-live="polite"></p>
+<button class="btn secondary" id="clearKpi" type="button">Reset KPIs</button>
+</section>
+<section class="panel" id="panel-links" aria-labelledby="links-h">
+<h2 id="links-h">Official links</h2>
+<p class="muted">Hot Meal Kit is $39.99 with a free Meal Prep Playbook. Checkout is on Gumroad; shipping and any charges are shown before you pay.</p>
+<div class="links">
+<a href="https://veasley.gumroad.com/l/hot-meal-kit?utm_source=official_store">Hot Meal Kit — $39.99</a>
+<a href="https://eriqveasley.github.io/eriqveasley/">Official Store</a>
+<a href="https://linktr.ee/eriqveasley" rel="me noopener">Linktree</a>
+<a href="https://discord.gg/2Wp8fCHcH" rel="noopener">Discord Community</a>
+<a href="https://www.instagram.com/eriqveasley/" rel="me noopener">Instagram</a>
+<a href="https://www.youtube.com/@eriqveasley888" rel="me noopener">YouTube</a>
+</div>
+<p class="muted">Support: <a href="mailto:eriqveasley888@gmail.com">eriqveasley888@gmail.com</a></p>
+</section>
+</main>
+<footer><p class="muted">Eriq Veasley · Phoenix Founder · <a href="https://eriqveasley.github.io/eriqveasley/">Hot Meal Kit store</a></p></footer>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var money=function(n){return '$'+n.toFixed(2)};
+var num=function(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v};
+// Tabs
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(tab){tab.addEventListener('click',function(){
+ tabs.forEach(function(t){t.setAttribute('aria-selected','false')});
+ tab.setAttribute('aria-selected','true');
+ document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+ $('panel-'+tab.dataset.panel).classList.add('active');
+});});
+// Budget
+function calcBudget(){
+ var eat=num('eatOut'),pack=num('packCost'),meals=num('mealsWeek'),weeks=num('weeks');
+ var totalMeals=meals*weeks,eatTotal=eat*totalMeals,packTotal=pack*totalMeals,diff=eatTotal-packTotal;
+ $('budgetResult').innerHTML='<strong>'+money(Math.abs(diff))+'</strong> '+(diff>=0?'kept in your pocket':'extra spent packing')+' over '+totalMeals+' meals.<br><span class="muted">Eating out: '+money(eatTotal)+' · Packed: '+money(packTotal)+' · Per meal difference: '+money(Math.abs(eat-pack))+'</span>';
+}
+['eatOut','packCost','mealsWeek','weeks'].forEach(function(id){$(id).addEventListener('input',calcBudget)});calcBudget();
+// Planner
+var days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var plannerKey='eriqHotLunchPlannerV1';
+var savedPlanner={};try{savedPlanner=JSON.parse(localStorage.getItem(plannerKey)||'{}')}catch(e){savedPlanner={}}
+var fields=$('plannerFields');
+days.forEach(function(day){
+ var wrap=document.createElement('div');wrap.className='day';
+ var label=document.createElement('label');label.htmlFor='plan-'+day;label.textContent=day;
+ var input=document.createElement('input');input.id='plan-'+day;input.type='text';input.placeholder='e.g. Chicken, rice, and veggies';input.value=savedPlanner[day]||'';
+ input.addEventListener('input',function(){
+  savedPlanner[day]=input.value;
+  try{localStorage.setItem(plannerKey,JSON.stringify(savedPlanner));$('plannerSaved').textContent='Saved on this device.'}catch(e){$('plannerSaved').textContent='Saving is unavailable in this browser.'}
+ });
+ wrap.appendChild(label);wrap.appendChild(input);fields.appendChild(wrap);
+});
+$('clearPlanner').addEventListener('click',function(){
+ savedPlanner={};try{localStorage.removeItem(plannerKey)}catch(e){}
+ days.forEach(function(day){$('plan-'+day).value=''});$('plannerSaved').textContent='Week cleared.';
+});
+// Hooks (original templates)
+var templates={
+ break:['My break is short, so lunch has to be ready when I am. Here is {topic}.','No microwave line today. Watch how I handle {topic}.','POV: the break clock starts and {topic} is already warm.','Three things I stopped doing so {topic} fits a short break.','If your break feels too short for a real meal, try this take on {topic}.'],
+ budget:['I priced out {topic} so you can see the real per-meal math.','Eating out vs. packing: my honest numbers for {topic}.','One small lunch habit I am testing for my budget: {topic}.','What {topic} costs me per workday, broken down simply.','Before you buy lunch again, run your own numbers on {topic}.'],
+ founder:['Building in Phoenix, day by day: today is about {topic}.','Founder notes: what I learned testing {topic} this week.','I built this for my own workdays first. Here is {topic}.','Small product, real problem: why I care about {topic}.','Behind the build — the unglamorous part of {topic}.'],
+ prep:['Sunday prep, weekday payoff: my plan for {topic}.','One container, one plan: how I prep {topic}.','Five workdays, zero lunch panic. Starting with {topic}.','My simple rotation so {topic} never gets boring.','Prep once, eat hot all week: {topic}, step by step.']
+};
+function makeHooks(){
+ var topic=($('hookTopic').value||'my hot lunch').trim()||'my hot lunch';
+ var list=templates[$('hookAngle').value]||templates.break;
+ $('hookList').innerHTML=list.map(function(t){return '<li><strong>'+t.replace('{topic}',topic.replace(/</g,'&lt;'))+'</strong></li>'}).join('');
+ $('copyNote').textContent='';
+}
+$('makeHooks').addEventListener('click',makeHooks);makeHooks();
+$('copyHooks').addEventListener('click',function(){
+ var text=Array.prototype.map.call($('hookList').querySelectorAll('li'),function(li,i){return (i+1)+'. '+li.textContent}).join('\n');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){$('copyNote').textContent='Hooks copied.'},function(){$('copyNote').textContent='Copy was blocked by the browser.'})}
+ else{$('copyNote').textContent='Copy is unavailable in this browser.'}
+});
+// KPI
+var kpiKey='eriqHotLunchKpiV1';var kpiIds=['kpiViews','kpiClicks','kpiSubs','kpiOrders'];
+try{var savedKpi=JSON.parse(localStorage.getItem(kpiKey)||'{}');kpiIds.forEach(function(id){if(savedKpi[id]!=null)$(id).value=savedKpi[id]})}catch(e){}
+function pct(a,b){return b>0?(a/b*100).toFixed(1)+'%':'—'}
+function calcKpi(){
+ var views=num('kpiViews'),clicks=num('kpiClicks'),subs=num('kpiSubs'),orders=num('kpiOrders');
+ $('kpiResult').innerHTML='Click rate: <strong>'+pct(clicks,views)+'</strong> · Subscriber rate: <strong>'+pct(subs,views)+'</strong><br><span class="muted">Order rate from clicks: '+pct(orders,clicks)+' · Orders: '+orders+'</span>';
+ var data={};kpiIds.forEach(function(id){data[id]=$(id).value});
+ try{localStorage.setItem(kpiKey,JSON.stringify(data));$('kpiSaved').textContent='Saved on this device.'}catch(e){$('kpiSaved').textContent='Saving is unavailable in this browser.'}
+}
+kpiIds.forEach(function(id){$(id).addEventListener('input',calcKpi)});calcKpi();
+$('clearKpi').addEventListener('click',function(){kpiIds.forEach(function(id){$(id).value='0'});calcKpi()});
+// Install prompt
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('installBtn').hidden=false;$('installNote').textContent='Install this app for quick access and offline use.'});
+$('installBtn').addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;$('installBtn').hidden=true})});
+// Service worker (offline)
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+})();
+</script>
+</body>
+</html>
