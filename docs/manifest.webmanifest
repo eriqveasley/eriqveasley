@@ -1,0 +1,16 @@
+{
+  "name": "Eriq Hot Lunch + AI Funnel App",
+  "short_name": "Eriq Hot Lunch",
+  "description": "Meal budget calculator, weekly meal planner, content hook generator, and KPI tracker by Eriq Veasley.",
+  "id": "./app.html",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "icons": [
+    { "src": "hot-meal-kit.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" },
+    { "src": "hot-meal-kit.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" }
+  ]
+}
