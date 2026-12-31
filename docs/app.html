@@ -37,14 +37,14 @@ label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{widt
 <div class="brand"><span class="sun" aria-hidden="true"></span><span>Eriq Veasley<br><small class="muted">Phoenix Founder</small></span></div>
 <h1>Eriq Hot Lunch + AI Funnel App</h1>
 <p class="lead">A free pocket toolkit: plan the week, price your meals, draft original content hooks, and track the numbers that matter. Your planner and KPI data stay on this device.</p>
-<button class="btn" id="installBtn" type="button" hidden>Install app</button>
+<p class="links" style="margin:18px 0"><a class="btn" href="https://veasley.gumroad.com/l/hot-meal-kit?utm_source=app&amp;utm_medium=hero">🛒 Get Hot Meal Kit — $39.99</a><a class="btn secondary" href="https://linktr.ee/eriqveasley?subscribe" rel="noopener">✉️ Join free list</a></p><button class="btn secondary" id="installBtn" type="button" hidden>Install app</button>
 <p class="muted" id="installNote">Tip: after your first visit, this app can work offline. Use your browser menu to add it to your home screen.</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="App tools">
 <button role="tab" aria-selected="true" data-panel="budget" type="button">Meal Budget</button>
 <button role="tab" aria-selected="false" data-panel="planner" type="button">Weekly Planner</button>
-<button role="tab" aria-selected="false" data-panel="hooks" type="button">Hook Generator</button>
-<button role="tab" aria-selected="false" data-panel="kpi" type="button">KPI Tracker</button>
+<button role="tab" aria-selected="false" data-panel="hooks" type="button">Creator: Hooks</button>
+<button role="tab" aria-selected="false" data-panel="kpi" type="button">Creator: KPI</button>
 <button role="tab" aria-selected="false" data-panel="links" type="button">Links</button>
 </nav>
 <main>
@@ -62,12 +62,12 @@ label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{widt
 <section class="panel" id="panel-planner" aria-labelledby="planner-h">
 <h2 id="planner-h">Weekly meal planner</h2>
 <p class="muted">Write one hot lunch idea per day. It saves automatically on this device (localStorage).</p>
-<div id="plannerFields"></div>
+<p class="links" role="group" aria-label="Meal plan presets"><button class="btn secondary" type="button" data-preset="night">🌙 Night-shift preset</button><button class="btn secondary" type="button" data-preset="warehouse">🦺 Warehouse preset</button><button class="btn secondary" type="button" data-preset="trucker">🚛 Trucker preset</button></p><div id="plannerFields"></div>
 <p class="saved" id="plannerSaved" aria-live="polite"></p>
 <button class="btn secondary" id="clearPlanner" type="button">Clear week</button>
 </section>
 <section class="panel" id="panel-hooks" aria-labelledby="hooks-h">
-<h2 id="hooks-h">Content hook generator</h2>
+<h2 id="hooks-h">Creator: content hook generator</h2>
 <p class="muted">Original starter hooks for short videos and posts. Pick a topic and angle, then make each line your own.</p>
 <div class="grid">
 <div><label for="hookTopic">Topic</label><input id="hookTopic" type="text" value="my hot lunch on a short break" maxlength="80"></div>
@@ -79,7 +79,7 @@ label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{widt
 <p class="saved" id="copyNote" aria-live="polite"></p>
 </section>
 <section class="panel" id="panel-kpi" aria-labelledby="kpi-h">
-<h2 id="kpi-h">KPI tracker</h2>
+<h2 id="kpi-h">Creator: KPI tracker</h2>
 <p class="muted">Track your own funnel numbers for the week. Saved on this device (localStorage); rates update as you type.</p>
 <div class="grid">
 <div><label for="kpiViews">Content views</label><input id="kpiViews" type="number" min="0" step="1" value="0"></div>
@@ -186,5 +186,5 @@ $('installBtn').addEventListener('click',function(){if(!deferred)return;deferred
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 })();
 </script>
-<style>.mnav{display:none}@media(max-width:820px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.mnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(8,14,28,.98);border-top:1px solid #2a3d63;padding-bottom:env(safe-area-inset-bottom);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mnav a{color:#cfe0ff;text-decoration:none;font-size:12px;font-weight:800;text-align:center;padding:8px 2px 9px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.mnav a span{font-size:20px;line-height:1}.mnav a[aria-current="page"]{color:#fff;background:#1d335c;box-shadow:inset 0 3px 0 #ff8a1e}.mnav a:focus-visible{outline:3px solid #ffd166;outline-offset:-3px}}</style><nav class="mnav" aria-label="Primary"><a href="index.html"><span aria-hidden="true">🏠</span>Home</a><a href="app.html" aria-current="page"><span aria-hidden="true">📱</span>App</a><a href="https://veasley.gumroad.com/l/hot-meal-kit?utm_source=mobile_nav&amp;utm_medium=app"><span aria-hidden="true">🛒</span>Shop</a><a href="https://linktr.ee/eriqveasley"><span aria-hidden="true">🔗</span>Links</a></nav></body>
+<script>const PRESETS={night:["2am: chicken, rice & beans","2am: beef stew + roll","2am: pasta & meatballs","2am: breakfast burrito bowl","2am: chili & cornbread","Off shift: leftovers remix","Off shift: soup & sandwich"],warehouse:["Chicken & rice bowl","Turkey chili","Pasta bake","Burrito bowl","BBQ chicken & potatoes","Leftovers remix","Soup & grilled cheese"],trucker:["Cab: beef & rice skillet","Cab: chicken stew","Rest stop: pasta & sausage","Cab: chili mac","Cab: breakfast hash","Home: roast chicken & veg","Home: leftovers remix"]};document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{const f=document.querySelectorAll("#plannerFields input,#plannerFields textarea");PRESETS[b.dataset.preset].forEach((m,i)=>{if(f[i]){f[i].value=m;f[i].dispatchEvent(new Event("input",{bubbles:true}))}});const s=document.getElementById("plannerSaved");if(s)s.textContent="Preset loaded — edit any day; it saves on this device."}));</script><style>.mnav{display:none}@media(max-width:820px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.mnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(8,14,28,.98);border-top:1px solid #2a3d63;padding-bottom:env(safe-area-inset-bottom);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mnav a{color:#cfe0ff;text-decoration:none;font-size:12px;font-weight:800;text-align:center;padding:8px 2px 9px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.mnav a span{font-size:20px;line-height:1}.mnav a[aria-current="page"]{color:#fff;background:#1d335c;box-shadow:inset 0 3px 0 #ff8a1e}.mnav a:focus-visible{outline:3px solid #ffd166;outline-offset:-3px}}</style><nav class="mnav" aria-label="Primary"><a href="index.html"><span aria-hidden="true">🏠</span>Home</a><a href="app.html" aria-current="page"><span aria-hidden="true">📱</span>App</a><a href="https://veasley.gumroad.com/l/hot-meal-kit?utm_source=mobile_nav&amp;utm_medium=app"><span aria-hidden="true">🛒</span>Shop</a><a href="https://linktr.ee/eriqveasley"><span aria-hidden="true">🔗</span>Links</a></nav></body>
 </html>
