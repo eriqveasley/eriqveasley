@@ -15,7 +15,7 @@ h1{font-size:clamp(34px,9vw,52px);line-height:1.02;margin:10px 0 8px;letter-spac
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.tile{aspect-ratio:1;border-radius:18px;border:2px solid #2a3d63;background:#101b31;color:#eef4ff;font-size:clamp(38px,12vw,56px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tile small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.tile.good{background:#3a2410;border-color:#ff8a1e}.tile.bad{background:#2a1430;border-color:#b45cff;font-size:clamp(30px,9vw,42px)}.tile:active{transform:scale(.96)}
 button:focus-visible,a:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
-.btn{display:inline-block;border:0;border-radius:999px;padding:14px 22px;font-weight:900;font-size:16px;cursor:pointer;text-decoration:none;margin:5px}.primary{background:linear-gradient(135deg,#ff8a1e,#ff5a1f);color:#fff}.ghost{background:#1a2a4a;color:#eef4ff;border:1px solid #35507f}
+.btn{display:inline-flex;align-items:center;min-height:60px;border:0;border-radius:999px;padding:14px 22px;font-weight:900;font-size:16px;cursor:pointer;text-decoration:none;margin:5px}.primary{background:linear-gradient(135deg,#ff8a1e,#ff5a1f);color:#fff}.ghost{background:#1a2a4a;color:#eef4ff;border:1px solid #35507f}
 #status{min-height:26px;font-weight:800;color:#ffd166}.cta{margin-top:22px;background:#101b31;border:1px solid #2a3d63;border-radius:20px;padding:20px}.cta h2{margin:0 0 8px;font-size:24px}.cta p{color:#b9c9e6;line-height:1.5;margin:0 0 12px}
 .mnav{display:none}@media(max-width:820px){.mnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(8,14,28,.97);border-top:1px solid #2a3d63;padding-bottom:env(safe-area-inset-bottom)}.mnav a{color:#cfe0ff;text-decoration:none;font-size:12px;font-weight:800;text-align:center;padding:8px 2px 9px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.mnav a span{font-size:20px;line-height:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.tile:active{transform:none}}
@@ -38,14 +38,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd166;outline-offset:3p
 <section class="cta" aria-labelledby="cta-h">
 <h2 id="cta-h">Skip the microwave line for real 🔥</h2>
 <p>Hot Meal Kit keeps your lunch hot from home to break time. Or grab the free app for shift-ready lunch ideas.</p>
-<a class="btn primary" href="https://veasley.gumroad.com/l/hot-meal-kit?utm_source=game&amp;utm_medium=cta&amp;utm_campaign=hot_lunch_rush">Get Hot Meal Kit</a>
-<a class="btn ghost" href="app.html?utm_source=game">Get the free app</a><a class="btn ghost" href="https://linktr.ee/eriqveasley?subscribe" rel="noopener">✉️ Join free list</a><p style="font-size:.92rem">Free list: Hot Meal Kit updates, free app news, and Meal Prep Playbook info. No purchase needed.</p>
+<a class="btn primary" href="https://veasley.gumroad.com/l/hot-meal-kit?utm_source=game&amp;utm_medium=cta&amp;utm_campaign=hot_lunch_rush">🛒 Buy Hot Meal Kit — $39.99</a>
+<a class="btn ghost" href="app.html?utm_source=game">📱 Free App</a><a class="btn ghost" href="https://linktr.ee/eriqveasley?subscribe" rel="noopener">✉️ Join Free List</a><a class="btn ghost" href="index.html#faq">❓ Help / FAQ</a><p style="font-size:.92rem">Free list: Hot Meal Kit updates, free app news, and Meal Prep Playbook info. No purchase needed.</p>
 </section>
 </main>
 <nav class="mnav" aria-label="Primary">
 <a href="index.html"><span aria-hidden="true">🏠</span>Home</a>
 <a href="app.html"><span aria-hidden="true">📱</span>App</a>
-<a href="https://veasley.gumroad.com/l/hot-meal-kit?utm_source=mobile_nav&amp;utm_medium=game"><span aria-hidden="true">🛒</span>Shop</a>
+<a href="https://veasley.gumroad.com/l/hot-meal-kit?utm_source=mobile_nav&amp;utm_medium=game"><span aria-hidden="true">🛒</span>Buy</a>
 <a href="https://linktr.ee/eriqveasley"><span aria-hidden="true">🔗</span>Links</a>
 </nav>
 <script>
