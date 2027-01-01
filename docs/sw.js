@@ -1,4 +1,4 @@
-const CACHE = 'eriq-hot-lunch-v2';
+const CACHE = 'eriq-hot-lunch-v3';
 const ASSETS = ['./app.html', './manifest.webmanifest', './hot-meal-kit.jpg', './'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
